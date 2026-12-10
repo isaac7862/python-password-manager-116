@@ -1,1 +1,40 @@
+def signUp():
+  username = input("Please enter a username: ") #gets username from user
+  print("Password Conditions:")
+  print("Must be at least 12 characters")
+  print("Must contain a number")
+  numRequired = False # Declares the variable for the while loop
+  numLength = False # Declares the variable for the while loop
+  while numRequired == False and numLength == False: # Creates a while loop so that if the password does not meet the conditions it will ask them to enter a new password
+    numRequired = False # Has to automatically make the conditions False before making new password
+    numLength = False 
+    password = input("Please enter a password that meets the condtions: ")  #gets password from user
+    for i in password:  #Loops through each string in the password and checks if it contains a digit to pass the number required condition
+      if i.isdigit(): #If there is a digit in the password then set condition to true
+        numRequired = True
+    if len(password) >= 12: #If there are 12 or more characters sets the conditions true
+      numLength = True
+    password2 = input("Confirm your password: ") #Makes the user confirm their password
+    if password != password2: # If the 2 passwords the user inputs are not the same, it sets the conditions to false so that it loops again and they have to make a new password
+      print("Passwords do not match")
+      numRequired = False
+      numLength = False
+  import json
+  with open("login.json", "w") as file: #creates json file to hold login information
+    login = { #creates dictionary
+    "username": username, # sets the JSON username to the username the user entered
+    "password": password, # sets the JSON password to the password the user entered
+    }
+    json.dump(login, file)  # Writes dictionary into JSON file
+
+def login(): # function to login users
+  username = input("Enter your username: ") #User enter a username
+  password = input("Enter your password: ") # User enters a password
+  with open("login.json", "r") as file: #opens their file to read
+    login = json.load(file) #gets data from login file
+    if username.lower() == login["username"] and password.lower() == login["password"]: # If the username and password they entered is the same as their file
+      print("You have sucessfully logged in") #Here we can return a number
+    else:
+      print("Incorrect login") # Can return a 0 or something
+      login()
 
