@@ -112,8 +112,7 @@ def navigate_menu():
             display_login(data, platform)
             return True
         elif action.lower() == "add":
-            add_password()
-            print("Need function")
+            add_password(data)
             return True
         elif action.lower() == "done":
             print()
