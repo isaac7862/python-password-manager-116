@@ -1,3 +1,5 @@
+import json
+
 def signUp():
   username = input("Please enter a username: ") #gets username from user
   print("Password Conditions:")
@@ -19,7 +21,7 @@ def signUp():
       print("Passwords do not match")
       numRequired = False
       numLength = False
-  import json
+
   with open("login.json", "w") as file: #creates json file to hold login information
     login = { #creates dictionary
     "username": username, # sets the JSON username to the username the user entered
