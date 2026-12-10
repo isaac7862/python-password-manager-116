@@ -39,6 +39,63 @@ def login(): # function to login users
     else:
       print("Incorrect login") # Can return a 0 or something
       login()
+
+def add_password(passwords):
+
+    platform = input("Enter the platform name: ")
+    username = input(f"Enter your username for {platform}: ")
+
+    strong_password = False
+
+    while strong_password == False:
+
+        password = input(f"Enter a password for {platform}: ")
+
+        #different requirements the password should have
+        has_upper = False
+        has_lower = False
+        has_number = False
+        has_special_character = False
+
+        #chjecks each character in the password to see if it is secure enough
+        for character in password:
+            if character.isupper():
+                has_upper = True
+            if character.islower():
+                has_lower = True
+            if character.isdigit():
+                has_number = True
+            if character in "!@#$%^&*()":
+                has_special_character = True
+
+        #if its strong enough then this condition will be true and then confirm it
+        if len(password) >= 12 and has_upper and has_lower and has_number and has_special_character:
+            strong_password = True
+            print("Your password is strong enough.")
+        else:
+            print("Your password is too weak. Try again by adding an uppercase letter, special character, or number.")
+
+    confirmation = input("Enter your password again: ")
+
+    #confirmation has to equal the password for it to pass
+    while confirmation != password:
+        print("The passwords do not match. Try again.")
+        confirmation = input("Enter your password again: ")
+
+    security_code = input("Enter your security code: ")
+
+    #save to the database - yet to figure out still
+    passwords[platform] = {
+        "username": username,
+        "password": password,
+        "security_code": security_code
+    }
+
+    print("Your password has been saved!")
+
+    return passwords
+
+
 #---------------------------------------------------------------------------------------------------------------------#
 #Evan's code
 # Allows the user to navigate the main menu
