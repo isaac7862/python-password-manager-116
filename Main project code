@@ -85,7 +85,7 @@ def add_password(passwords):
     platform = input("Enter the platform name: ")
     username = input(f"Enter your username for {platform}: ")
 
-    password = strong_enough()
+    password = make_password()
 
     #save to the database
     passwords[platform.lower()] = {
