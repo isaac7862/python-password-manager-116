@@ -13,7 +13,7 @@ def strong_enough():
         has_number = False
         has_special_character = False
 
-        #chjecks each character in the password to see if it is secure enough
+        #checks each character in the password to see if it is secure enough
         for character in password:
             if character.isupper():
                 has_upper = True
