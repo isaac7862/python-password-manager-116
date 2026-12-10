@@ -112,7 +112,7 @@ def add_password(passwords):
     password = strong_enough(platform)
 
     #save to the database - yet to figure out still
-    passwords[platform] = {
+    passwords[platform.lower()] = {
         "username": username,
         "password": password,
     }
