@@ -145,7 +145,8 @@ def display_menu(data):
     platforms = sorted(data.keys())
 
     for key in platforms:
-        print(f"---{key.capitalize()}---")
+        if key != "login":
+            print(f"---{key.capitalize()}---")
     print()
 
 def main():
