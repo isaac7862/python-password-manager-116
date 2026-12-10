@@ -1,6 +1,6 @@
 import json
 
-def strong_enough():
+def strong_enough(password):
     strong_password = False
 
     while strong_password == False:
