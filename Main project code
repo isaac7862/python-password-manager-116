@@ -44,14 +44,14 @@ def make_password():
 
 
 def signUp():
-    username = input("Please enter a username: ") #gets username from user
-    password = make_password()
-
     try:
         with open("storage.json", "r") as file:
             print("You have already created an account, please login")
             return False
     except FileNotFoundError:
+        username = input("Please enter a username: ") #gets username from user
+        password = make_password()
+        
         with open("storage.json", "w") as file: #creates json file to hold login information
             storage = { #creates dictionary
                 "login": {
@@ -76,7 +76,7 @@ def login(): # function to login users
         return False
 
   except FileNotFoundError:
-    print("You have not created an account, please sign up to create an account.")
+    print("You have not created an account, please sign up to create an account")
     return False
 
 
@@ -85,9 +85,9 @@ def add_password(passwords):
     platform = input("Enter the platform name: ")
     username = input(f"Enter your username for {platform}: ")
 
-    password = strong_enough(platform)
+    password = strong_enough()
 
-    #save to the database - yet to figure out still
+    #save to the database
     passwords[platform.lower()] = {
         "username": username,
         "password": password,
@@ -97,13 +97,10 @@ def add_password(passwords):
 
     return passwords
 
-
-#---------------------------------------------------------------------------------------------------------------------#
-#Evan's code
 # Allows the user to navigate the main menu
 def navigate_menu():
-    #with open("storage.json", "r") as f:
-        #data = json.load(f)
+    with open("storage.json", "r") as f:
+        data = json.load(f)
 
         display_menu(data)
 
@@ -115,7 +112,7 @@ def navigate_menu():
             display_login(data, platform)
             return True
         elif action.lower() == "add":
-            #add_password()
+            add_password()
             print("Need function")
             return True
         elif action.lower() == "done":
@@ -128,8 +125,8 @@ def display_login(data, platform):
         if platform.lower() in data:
             print()
             print(f"Login for {platform.capitalize()}:")
-            print(f"Username: {data[platform.lower()]["Username"]}")
-            print(f"Password: {data[platform.lower()]["Password"]}")
+            print(f"Username: {data[platform.lower()]["username"]}")
+            print(f"Password: {data[platform.lower()]["password"]}")
 
 # Displays the main menu
 def display_menu(data):
