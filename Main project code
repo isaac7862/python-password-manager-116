@@ -53,7 +53,7 @@ def signUp():
     except FileNotFoundError:
         with open("storage.json", "w") as file: #creates json file to hold login information
             storage = { #creates dictionary
-                "Login": {
+                "login": {
                     "username": username, # sets the JSON username to the username the user entered
                     "password": password, # sets the JSON password to the password the user entered
                 }
