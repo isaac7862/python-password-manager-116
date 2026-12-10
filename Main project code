@@ -6,7 +6,7 @@ def make_password():
     while strong_password == False:
 
         print("Your password needs to be 12 characters, have uppercase and lowercase letters, and have at least one number and special character. ")
-        password = input("Enter a password: ")
+        password = input(f"Enter a password: ")
 
         #different requirements the password should have
         has_upper = False
@@ -46,7 +46,6 @@ def make_password():
 def signUp():
     try:
         with open("storage.json", "r") as file:
-            json.load(file)
             print("You have already created an account, please login")
             return False
     except FileNotFoundError:
@@ -58,28 +57,27 @@ def signUp():
                 "login": {
                     "username": username, # sets the JSON username to the username the user entered
                     "password": password, # sets the JSON password to the password the user entered
-                },
-                "platforms": {},
+                }
             }
             json.dump(storage, file)  # Writes dictionary into JSON file
             return True
 
 def login(): # function to login users
-  username = input("Enter your username: ") #User enter a username
-  password = input("Enter your password: ") # User enters a password
-  try:
-    with open("storage.json", "r") as file: #opens their file to read
-      storage = json.load(file) #gets data from storage file
-      if username == storage["login"]["username"] and password == storage["login"]["password"]: # If the username and password they entered is the same as their file
-        print("You have sucessfully logged in") #prints output
-        return True
-      else:
-        print("Incorrect login") # prints output
-        return False
+    username = input("Enter your username: ") #User enter a username
+    password = input("Enter your password: ") # User enters a password
+    try:
+        with open("storage.json", "r") as file: #opens their file to read
+            storage = json.load(file) #gets data from storage file
+        if username == storage["login"]["username"] and password == storage["login"]["password"]: # If the username and password they entered is the same as their file
+            print("You have sucessfully logged in") #prints output
+            return True
+        else:
+            print("Incorrect login") # prints output
+            return False
 
-  except FileNotFoundError:
-    print("You have not created an account, please sign up to create an account")
-    return False
+    except FileNotFoundError:
+        print("You have not created an account, please sign up to create an account")
+        return False
 
 
 def add_password(passwords):
@@ -101,10 +99,12 @@ def add_password(passwords):
 
 # Allows the user to navigate the main menu
 def navigate_menu():
+    added = False
+    data = {}
+
     with open("storage.json", "r") as f:
         data = json.load(f)
 
-        platforms_data = data["platforms"]
         display_menu(data)
 
         action = input("Enter 'login' to retrieve a login from a platform, enter 'add' add a new platform to the manager, or enter 'done' leave the program. ")
@@ -112,19 +112,19 @@ def navigate_menu():
         # Checks the action the user entered
         if action.lower() == "login":
             platform = input("What platform are you trying to login to? ")
-            display_login(platforms_data, platform)
+            display_login(data, platform)
             return True
         elif action.lower() == "add":
-            add_password(platforms_data)
-            with open("storage.json", "w") as f:
-                json.dump(data, f)
-            return True
+            add_password(data)
+            added = True
         elif action.lower() == "done":
             print()
             print("Thank you for using Password Manager!")
             return False
-        else:
-            print("Invalid input, please try again.")
+
+    if added:
+        with open("storage.json", "w") as f:
+            json.dump(data, f)
             return True
 
 # Displays the login information for the chosen platform
@@ -132,10 +132,10 @@ def display_login(data, platform):
         if platform.lower() in data:
             print()
             print(f"Login for {platform.capitalize()}:")
-            print(f"Username: {data[platform.lower()]['username']}")
-            print(f"Password: {data[platform.lower()]['password']}")
+            print(f"Username: {data[platform.lower()]["username"]}")
+            print(f"Password: {data[platform.lower()]["password"]}")
         else:
-            print(f"No login found for {platform}.")
+            print("That platform has not been added to the password manager")
 
 # Displays the main menu
 def display_menu(data):
