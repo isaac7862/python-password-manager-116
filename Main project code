@@ -89,14 +89,20 @@ def signUp():
 def login(): # function to login users
   username = input("Enter your username: ") #User enter a username
   password = input("Enter your password: ") # User enters a password
-  with open("storage.json", "r") as file: #opens their file to read
-    storage = json.load(file) #gets data from storage file
-    if username == storage["username"] and password == storage["password"]: # If the username and password they entered is the same as their file
-      print("You have sucessfully logged in") #prints output
-      return True
-    else:
-      print("Incorrect login") # prints output
-      return False
+  try:
+    with open("storage.json", "r") as file: #opens their file to read
+      storage = json.load(file) #gets data from storage file
+      if username == storage["username"] and password == storage["password"]: # If the username and password they entered is the same as their file
+        print("You have sucessfully logged in") #prints output
+        return True
+      else:
+        print("Incorrect login") # prints output
+        return False
+
+  except FileNotFoundError:
+    print("This file does not exist, please sign up to create your file")
+    return False
+
 
 def add_password(passwords):
 
