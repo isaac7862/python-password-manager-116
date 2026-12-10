@@ -39,4 +39,51 @@ def login(): # function to login users
     else:
       print("Incorrect login") # Can return a 0 or something
       login()
+# Allows the user to navigate the main menu
+def navigate_menu():
+    #with open("storage.json", "r") as f:
+        #data = json.load(f)
 
+        display_menu(data)
+
+        action = input("Enter 'login' to retrieve a login from a platform, enter 'add' add a new platform to the manager, or enter 'done' leave the program. ")
+
+        # Checks the action the user entered
+        if action.lower() == "login":
+            platform = input("What platform are you trying to login to? ")
+            display_login(data, platform)
+            return True
+        elif action.lower() == "add":
+            #add_password()
+            print("Need function")
+            return True
+        elif action.lower() == "done":
+            print()
+            print("Thank you for using Password Manager!")
+            return False
+
+# Displays the login information for the chosen platform
+def display_login(data, platform):
+        if platform.lower() in data:
+            print()
+            print(f"Login for {platform.capitalize()}:")
+            print(f"Username: {data[platform.lower()]["Username"]}")
+            print(f"Password: {data[platform.lower()]["Password"]}")
+#---------------------------------------------------------------------------------------------------------------------#
+#Evan's code
+# Displays the main menu
+def display_menu(data):
+    print()
+    print("Here are the plaforms you have logins for:")
+
+    platforms = sorted(data.keys())
+
+    for key in platforms:
+        print(f"---{key.capitalize()}---")
+    print()
+
+def main():
+    active = True
+
+    while active:
+        active = navigate_menu()
