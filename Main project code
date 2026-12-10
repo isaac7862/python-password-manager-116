@@ -5,6 +5,9 @@ def signUp():
   print("Password Conditions:")
   print("Must be at least 12 characters")
   print("Must contain a number")
+  print("One letter must be uppercase")
+  print("One letter must be lowercase")
+  print("Must have a special character")
 
   numRequired = False # Declares the variable for the while loop
   numLength = False # Declares the variable for the while loop
@@ -67,7 +70,7 @@ def add_password(passwords):
             if character.isupper():
                 has_upper = True
             if character.islower():
-                has_lower = True
+                has_lower = True 
             if character.isdigit():
                 has_number = True
             if character in "!@#$%^&*()":
