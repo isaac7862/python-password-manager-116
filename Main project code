@@ -5,6 +5,7 @@ def strong_enough(password):
 
     while strong_password == False:
 
+        print("Your password needs to be 12 characters, have uppercase and lowercase letters, and have at least one number and special character. ")
         password = input(f"Enter a password: ")
 
         #different requirements the password should have
