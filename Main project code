@@ -6,7 +6,7 @@ def make_password():
     while strong_password == False:
 
         print("Your password needs to be 12 characters, have uppercase and lowercase letters, and have at least one number and special character. ")
-        password = input(f"Enter a password: ")
+        password = input("Enter a password: ")
 
         #different requirements the password should have
         has_upper = False
@@ -46,6 +46,7 @@ def make_password():
 def signUp():
     try:
         with open("storage.json", "r") as file:
+            json.load(file)
             print("You have already created an account, please login")
             return False
     except FileNotFoundError:
@@ -57,7 +58,8 @@ def signUp():
                 "login": {
                     "username": username, # sets the JSON username to the username the user entered
                     "password": password, # sets the JSON password to the password the user entered
-                }
+                },
+                "platforms": {},
             }
             json.dump(storage, file)  # Writes dictionary into JSON file
             return True
@@ -113,11 +115,16 @@ def navigate_menu():
             return True
         elif action.lower() == "add":
             add_password(data)
+            with open("storage.json", "w") as f:
+                json.dump(storage, f)
             return True
         elif action.lower() == "done":
             print()
             print("Thank you for using Password Manager!")
             return False
+        else:
+            print("Invalid input, please try again.")
+            return True
 
 # Displays the login information for the chosen platform
 def display_login(data, platform):
@@ -126,6 +133,8 @@ def display_login(data, platform):
             print(f"Login for {platform.capitalize()}:")
             print(f"Username: {data[platform.lower()]["username"]}")
             print(f"Password: {data[platform.lower()]["password"]}")
+        else:
+            print(f"No login found for {platform}.")
 
 # Displays the main menu
 def display_menu(data):
@@ -153,3 +162,5 @@ def main():
             
     while active:
         active = navigate_menu()
+
+main()
