@@ -72,11 +72,19 @@ def signUp():
       numLength = False
 
   with open("storage.json", "w+") as file: #creates json file to hold login information
-    storage = { #creates dictionary
-    "username": username, # sets the JSON username to the username the user entered
-    "password": password, # sets the JSON password to the password the user entered
-    }
-    json.dump(storage, file)  # Writes dictionary into JSON file
+    storage = json.load()
+    if storage["Account"] == True:
+      print("You have already created an account")
+      return
+    else:
+      storage = { #creates dictionary
+        "Account": True,
+        "Login": {
+        "username": username, # sets the JSON username to the username the user entered
+        "password": password, # sets the JSON password to the password the user entered
+        }
+      }
+      json.dump(storage, file)  # Writes dictionary into JSON file
 
 def login(): # function to login users
   username = input("Enter your username: ") #User enter a username
