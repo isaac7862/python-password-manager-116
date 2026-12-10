@@ -167,16 +167,17 @@ def display_menu(data):
     print()
 
 def main():
-    active = True
+    active = False
     print("Welcome to Password Manager!") # Welcomes user to the program
-    authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account') #user decides to login or sign up
-    if authentication.lower() == "sign up":
-        signUp()
-    elif authentication.lower() == "login":
-        login()
-    else:
-        print("Invalid input, please try again.")
-        authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account') #user decides to login or sign up
 
+    while not active:
+        authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account') #user decides to login or sign up
+        if authentication.lower() == "sign up":
+            active = signUp()
+        elif authentication.lower() == "login":
+            active = login()
+        else:
+            print("Invalid input, please try again.")
+            
     while active:
         active = navigate_menu()
