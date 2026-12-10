@@ -38,6 +38,8 @@ def strong_enough():
         print("The passwords do not match. Try again.")
         confirmation = input("Enter your password again: ")
 
+    return password
+
 
 def signUp():
   username = input("Please enter a username: ") #gets username from user
