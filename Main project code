@@ -82,13 +82,10 @@ def add_password(passwords):
         print("The passwords do not match. Try again.")
         confirmation = input("Enter your password again: ")
 
-    security_code = input("Enter your security code: ")
-
     #save to the database - yet to figure out still
     passwords[platform] = {
         "username": username,
         "password": password,
-        "security_code": security_code
     }
 
     print("Your password has been saved!")
