@@ -39,6 +39,7 @@ def make_password():
         print("The passwords do not match. Try again.")
         confirmation = input("Enter your password again: ")
 
+    #return password so it can be accessed by other funcctions
     return password
 
 
