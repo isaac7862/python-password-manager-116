@@ -29,15 +29,15 @@ def signUp():
     }
     json.dump(login, file)  # Writes dictionary into JSON file
 
-def login():
-  username = input("Enter your username: ")
-  password = input("Enter your password: ")
-  with open("login.json", "r") as file:
-    login = json.load(file)
-    if username.lower() == login["username"] and password.lower() == login["password"]:
-      print("You have sucessfully logged in") 
+def login(): # function to login users
+  username = input("Enter your username: ") #User enter a username
+  password = input("Enter your password: ") # User enters a password
+  with open("login.json", "r") as file: #opens their file to read
+    login = json.load(file) #gets data from login file
+    if username.lower() == login["username"] and password.lower() == login["password"]: # If the username and password they entered is the same as their file
+      print("You have sucessfully logged in") #Here we can return a number
     else:
-      print("Incorrect login")
+      print("Incorrect login") # Can return a 0 or something
       login()
 
 print("Welcome to Password Manager!")
