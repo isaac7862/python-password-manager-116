@@ -21,7 +21,7 @@ def strong_enough():
                 has_lower = True
             if character.isdigit():
                 has_number = True
-            if character == "!" or "@" or "#" or "$" or "%" or "^" or "&" or "*" or "(" or ")":
+            if character in "!@#$%^&*()":
                 has_special_character = True
 
         #if its strong enough then this condition will be true and then confirm it
