@@ -5,7 +5,7 @@ def strong_enough():
 
     while strong_password == False:
 
-        password = input(f"Enter a password for {platform}: ")
+        password = input(f"Enter a password: ")
 
         #different requirements the password should have
         has_upper = False
