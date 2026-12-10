@@ -39,6 +39,8 @@ def login(): # function to login users
     else:
       print("Incorrect login") # Can return a 0 or something
       login()
+#---------------------------------------------------------------------------------------------------------------------#
+#Evan's code
 # Allows the user to navigate the main menu
 def navigate_menu():
     #with open("storage.json", "r") as f:
@@ -69,8 +71,7 @@ def display_login(data, platform):
             print(f"Login for {platform.capitalize()}:")
             print(f"Username: {data[platform.lower()]["Username"]}")
             print(f"Password: {data[platform.lower()]["Password"]}")
-#---------------------------------------------------------------------------------------------------------------------#
-#Evan's code
+
 # Displays the main menu
 def display_menu(data):
     print()
