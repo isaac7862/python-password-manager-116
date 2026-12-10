@@ -140,11 +140,14 @@ def display_menu(data):
 def main():
     active = True
     print("Welcome to Password Manager!") # Welcomes user to the program
-authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account') #user decides to login or sign up
-if authentication.lower() == "sign up":
-  signUp()
-elif authentication.lower() == "login":
-  login()
+    authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account') #user decides to login or sign up
+        if authentication.lower() == "sign up":
+            signUp()
+        elif authentication.lower() == "login":
+            login()
+        else:
+            print("Invalid input, please try again.")
+            authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account') #user decides to login or sign up
 
     while active:
         active = navigate_menu()
