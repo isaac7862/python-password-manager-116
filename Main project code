@@ -43,7 +43,7 @@ def make_password(): #When called it prompts the user to enter a password and th
     return password
 
 
-def signUp(): #If the user enters sign up and they don't already own a file, it will create a file for the user and take the username and password and put it on their file
+def sign_up(): #If the user enters sign up and they don't already own a file, it will create a file for the user and take the username and password and put it on their file
     try: #try to read the storage file but if not created, it will make one
         with open("storage.json", "r") as file:
             print("You have already created an account, please login")
@@ -160,7 +160,7 @@ def main(): #main run function
     while not active:
         authentication = input('Please enter "login" if you already have an account, otherwise please enter "sign up" to create an account: ') #user decides to login or sign up
         if authentication.lower() == "sign up":
-            active = signUp()
+            active = sign_up()
         elif authentication.lower() == "login":
             active = login()
         else:
