@@ -43,14 +43,14 @@ def make_password(): #When called it prompts the user to enter a password and th
     return password
 
 
-def signUp():
+def signUp(): #If the user enters sign up and they don't already own a file, it will create a file for the user and take the username and password and put it on their file
     try: #try to read the storage file but if not created, it will make one
         with open("storage.json", "r") as file:
             print("You have already created an account, please login")
             return False
-    except FileNotFoundError:
+    except FileNotFoundError: #If they do not have a file then the program makes the file for them
         username = input("Please enter a username: ") #gets username from user
-        password = make_password()
+        password = make_password() #makes a password through the make_password() function
         
         with open("storage.json", "w") as file: #creates json file to hold login information
             storage = { #creates dictionary
