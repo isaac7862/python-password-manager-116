@@ -135,8 +135,8 @@ def display_login(data, platform):
         if platform.lower() in data:
             print()
             print(f"Login for {platform.capitalize()}:")
-            print(f"Username: {data[platform.lower()]["username"]}")
-            print(f"Password: {data[platform.lower()]["password"]}")
+            print(f"Username: {data[platform.lower()]['username']}")
+            print(f"Password: {data[platform.lower()]['password']}")
         else:
             print("That platform has not been added to the password manager")
 
