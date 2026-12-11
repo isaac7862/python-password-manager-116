@@ -121,6 +121,9 @@ def navigate_menu():
             print()
             print("Thank you for using Password Manager!")
             return False
+        else:
+            print("Invalid input")
+            return True
 
     if added:
         with open("storage.json", "w") as f:
