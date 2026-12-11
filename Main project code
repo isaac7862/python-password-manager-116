@@ -1,6 +1,6 @@
 import json
 
-def make_password():
+def make_password(): #When called it prompts the user to enter a password and the password they enter has to be a strong password that passes the conditions
     strong_password = False
 
     while strong_password == False:
